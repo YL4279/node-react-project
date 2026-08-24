@@ -1,0 +1,204 @@
+/* ─────────────────────────────────
+   ABOUT PAGE — Wide Layout Edition
+───────────────────────────────── */
+
+.about-page {
+  font-family: 'Assistant', 'Heebo', sans-serif;
+  color: #2b1207;
+  min-height: 100vh;
+  padding: 2rem;
+  direction: rtl;
+}
+
+/* קונטיינר רחב במיוחד למראה סינמטי ומרווח */
+.about-container-wide {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ── Header ── */
+.about-header-section {
+  text-align: center;
+  padding: 5rem 0 2rem 0;
+}
+
+.about-subtitle-top {
+  font-size: 0.85rem;
+  letter-spacing: 0.25rem;
+  color: #c4a446;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.about-main-title {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: #1a0905;
+  margin: 0;
+}
+
+.about-title-divider {
+  width: 40px;
+  height: 2px;
+  background-color: #d4af37;
+  margin: 1.5rem auto 0;
+}
+
+/* ── גריד מבוא רחב: סיפור מימין, תמונה משמאל ── */
+.about-intro-section {
+  padding: 3rem 0 5rem 0;
+}
+
+.about-intro-grid {
+  display: grid;
+  /* נותן לתמונה בצד שמאל משקל רחב וגדול יותר */
+  grid-template-columns: 1.1fr 1.3fr; 
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-intro-text-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1rem;
+}
+
+.about-intro-heading {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: #1a0905;
+  margin-bottom: 2rem;
+  line-height: 1.25;
+}
+
+.about-intro-paragraph {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #5c4f43;
+  margin-bottom: 1.5rem;
+}
+
+.about-intro-paragraph.highlight {
+  font-weight: 700;
+  color: #1a0905;
+}
+
+.about-intro-image-wrapper {
+  width: 100%;
+}
+
+.about-intro-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+/* ── אזור כרטיסי תמונות המותג (1-5) ── */
+.about-badges-section {
+  padding: 4rem 0 5rem 0;
+  border-top: 1px solid #f5ebd9;
+}
+
+.brand-cards-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand-card-item {
+  flex: 1;
+  min-width: 160px;
+  max-width: 210px;
+  transition: transform 0.3s ease;
+}
+
+.brand-card-item:hover {
+  transform: translateY(-5px);
+}
+
+.brand-card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ── תמונת רקע רחבה תחתונה ── */
+.about-image-strip {
+  padding: 2rem 0;
+}
+
+.about-hero-banner {
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+}
+
+/* ── כפתור פעולה תחתון ── */
+.about-footer-cta {
+  padding: 4rem 0 2rem 0;
+}
+
+.about-btn-shop {
+  display: inline-block;
+  background: none;
+  border: 1px solid #2b1207;
+  color: #2b1207;
+  padding: 1rem 4.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2rem;
+  transition: all 0.25s ease;
+}
+
+.about-btn-shop:hover {
+  background-color: #2b1207;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43, 18, 7, 0.15);
+}
+
+/* ── התאמה רספונסיבית למובייל וטאבלטים ── */
+@media (max-width: 1024px) {
+  .about-container-wide {
+    padding: 0 2rem;
+  }
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .about-intro-text-block {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-header-section {
+    padding: 3.5rem 0 1.5rem 0;
+  }
+  .brand-cards-grid {
+    gap: 1.2rem;
+  }
+  .brand-card-item {
+    min-width: 135px;
+    max-width: 155px;
+  }
+  .about-hero-banner {
+    height: 320px;
+  }
+}

@@ -57,7 +57,7 @@ const Login = () => {
             <h2 className="text-center text-brown mb-3">התחברות</h2>
             {isError && (
                     <div style={{ color: 'darkred', textAlign: 'center' }}>
-                        {JSON.stringify(error)}
+                        {error.data.message}
                     </div>
                 )}
             <form className="login-card" onSubmit={(e) => handleSubmit(e)} >

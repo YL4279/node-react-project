@@ -4,9 +4,11 @@ import { useState, useEffect } from 'react';
 import { Button } from 'primereact/button';
 import { classNames } from 'primereact/utils';
 import { useGetProductsQuery } from "../products/productsApiSlice"
+import { useNavigate } from 'react-router-dom'
 import "../../cssPages/basket.css"
 
 const Basket = () => {
+    const navigate = useNavigate()
     const { data: products = [], isError, error } = useGetBasketQuery()
     const { data: allProducts, isLoading } = useGetProductsQuery()
     const [addToBaket,] = useAddToBasketMutation()
@@ -83,6 +85,34 @@ const Basket = () => {
         return <div className="grid grid-nogutter">{list}</div>;
     };
 
+    const calculateTotal = () => {
+        if (!products || !products[0] || !allProducts) return 0;
+        return products[0].products.reduce((total, item) => {
+            const product = allProducts.find(p => p._id === item.productId);
+            return total + (product?.Price || 0) * item.quentity;
+        }, 0);
+    };
+
+    const handleCheckout = () => {
+        if (!products || !products[0] || products[0].products.length === 0) {
+            alert('הסל שלך ריק');
+            return;
+        }
+
+        const totalAmount = calculateTotal();
+        const basketItems = products[0].products.map(item => {
+            const product = allProducts.find(p => p._id === item.productId);
+            return {
+                _id: item.productId,
+                title: product?.productName,
+                price: product?.Price,
+                quantity: item.quentity,
+            };
+        });
+
+        navigate('/payment', { state: { totalAmount, items: basketItems } });
+    };
+
     return (
         <>
             <div className="basket-page">
@@ -90,6 +120,22 @@ const Basket = () => {
                 <div className="card">
                     <DataView value={products} listTemplate={listTemplate} />
                 </div>
+                {products && products[0] && products[0].products.length > 0 && (
+                    <div className="basket-footer">
+                        <div className="basket-total">
+                            <span className="total-label">סה"כ:</span>
+                            <span className="total-amount">₪{calculateTotal().toFixed(2)}</span>
+                        </div>
+                        <div className="basket-actions">
+                            <button className="btn-checkout" onClick={handleCheckout}>
+                                <i className="pi pi-credit-card"></i> עבור לתשלום
+                            </button>
+                            <button className="btn-continue-shopping" onClick={() => navigate('/products')}>
+                                <i className="pi pi-arrow-left"></i> המשך קניות
+                            </button>
+                        </div>
+                    </div>
+                )}
             </div>
 
         </>)

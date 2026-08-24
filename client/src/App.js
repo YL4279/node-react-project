@@ -8,6 +8,8 @@ import "primereact/resources/themes/saga-orange/theme.css"
 import ProductId from './features/products/ProductId';
 import ProdAdmin from './features/products/ProdAdmin'
 import Basket from './features/basket/Basket';
+import Payment from './features/payment/Payment';
+import About from './components/About';
 import PromoBanner from './components/PromoBanner';
 import Home from './components/Home';
 
@@ -24,21 +26,18 @@ function App() {
         ]}
         delay={4000} 
       />
-      <img
-        src={`http://localhost:2005/לוגו.png`}
-        alt="13 Avenue"
-        style={{ height: '50px' }}
-      />
       <Routes>
         <Route path='/' element={<Layout />}>
           <Route path="/" element={<Home></Home>} />
           <Route path='/products' element={<Products />}></Route>
+          <Route path='/about' element={<About />}></Route>
           <Route path='/register' element={<Register />}></Route>
           <Route path='/login' element={<Login />}></Route>
 
           <Route path='/products/:id' element={<ProductId />}></Route>
           <Route path='/prodAdmin' element={<ProdAdmin />}></Route>
           <Route path='/basket' element={<Basket />}></Route>
+          <Route path='/payment' element={<Payment />}></Route>
         </Route>
       </Routes>
 

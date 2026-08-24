@@ -82,7 +82,7 @@ body {
   top: 0;
 }
 .App {
-  padding-top: 40px; 
+  padding-top: 0;
 }
 .rtl-list {
   direction: rtl;

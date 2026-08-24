@@ -44,12 +44,12 @@ const login = async (req,res)=>{
     const foundUser = await User.findOne({username}).lean()
 
     if(!foundUser || !foundUser.active){
-        return res.status(401).json({message:"1Unauthorized"})
+        return res.status(401).json({message:"שם משתמש או סיסמא שגויים"})
     }
 
     const match = await bcrypt.compare(password,foundUser.password)
     if(!match){
-        return res.status(401).json({message:"2Unauthorized"})
+        return res.status(401).json({message:"שם משתמש או סיסמא שגויים"})
     }
 
     const userObj={

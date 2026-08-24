@@ -7,7 +7,6 @@ router.use(veryifyJWT)
 
 router.get("/",basketController.getBasket)
 router.post("/",basketController.addToBasket)
-// router.put("/",basketController.updateBaket)
 router.delete("/",basketController.deleteInBasket)
 
 module.exports=router

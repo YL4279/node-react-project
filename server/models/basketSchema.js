@@ -11,7 +11,7 @@ const basketSchema = new Schema(
 
         products: [{  
             productId:{
-            type: mongoose.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             required: true,
             ref: "Product"
              },

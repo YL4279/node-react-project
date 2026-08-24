@@ -1,0 +1,309 @@
+﻿/* ──────────────────────────────────────
+   SITE FOOTER — Portfolio Premium Edition
+────────────────────────────────────── */
+
+.site-footer {
+  /* גוון חום-שוקולד עמוק ויוקרתי התואם לשאר חלקי האתר */
+  background: linear-gradient(180deg, #1f0d07 0%, #140804 100%);
+  color: #ebdcd0;
+  font-family: 'Assistant', 'Heebo', sans-serif;
+  direction: rtl;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  position: relative;
+}
+
+/* ── חלק עליון: עיטורים וניוזלטר ── */
+.footer-topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+}
+
+.footer-topline-ornament {
+  color: #d4af37;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.footer-newsletter {
+  text-align: center;
+  padding: 1rem 2rem 2rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.newsletter-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+
+.newsletter-form {
+  display: flex;
+  border-radius: 2rem;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.newsletter-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.2rem;
+  outline: none;
+}
+
+.newsletter-input::placeholder {
+  color: rgba(235, 220, 208, 0.4);
+}
+
+.newsletter-btn {
+  background: linear-gradient(135deg, #d4af37, #b8941f);
+  color: #140804;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.65rem 1.8rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.newsletter-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ── חלק מרכזי: גריד עמודות מיושר ── */
+.footer-grid {
+  display: grid;
+  /* חלוקה סימטרית: מיתוג מימין, ניווט באמצע, צור קשר משמאל */
+  grid-template-columns: 1.4fr 1fr 1.2fr; 
+  gap: 3rem;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* מיישר את כל התוכן הפנימי בצורה מושלמת לימין */
+  text-align: right;
+}
+
+/* כותרות עמודה — פתרון בעיית הקו הבורח */
+.footer-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #d4af37;
+  margin: 0 0 1.2rem 0;
+  padding-bottom: 0.4rem;
+  position: relative;
+  display: inline-block;
+  width: auto;
+}
+
+/* הקו תמיד ייצמד לצד ימין של המילה */
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 45px;
+  height: 2px;
+  background-color: #d4af37;
+}
+
+/* עמודת המיתוג והלוגו */
+.footer-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-logo-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #d4af37;
+}
+
+.footer-logo-text {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: #ba9f8a;
+  margin: 0 0 0.8rem 0;
+}
+
+.footer-about {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #d1c2b5; /* טקסט בהיר וקריא שעומד בתקני נגישות */
+  margin: 0 0 1.2rem 0;
+}
+
+/* רשתות חברתיות */
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d1c2b5;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+  color: #fff;
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* רשימות אלמנטים */
+.footer-list,
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.footer-list li a,
+.footer-contact-list li,
+.footer-contact-list li a {
+  color: #d1c2b5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s;
+}
+
+.footer-list li a:hover,
+.footer-contact-list li a:hover {
+  color: #fff;
+}
+
+.footer-contact-list li i {
+  color: #d4af37;
+  font-size: 0.95rem;
+}
+
+/* כפתור וואטסאפ */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.6rem 1.3rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-top: 1.2rem;
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* ── שורה תחתונה ── */
+.footer-bottom {
+  background: #0f0603;
+  border-top: 1px solid rgba(212, 175, 55, 0.08);
+  padding: 1.2rem 2rem;
+}
+
+.footer-bottom-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #8a7566;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.footer-bottom-links span {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer-bottom-links span:hover {
+  color: #d4af37;
+}
+
+/* ── רספונסיביות מותאמת ── */
+@media (max-width: 850px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-heading {
+    align-self: center;
+  }
+  .footer-heading::after {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-col {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-bottom-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
